@@ -1,0 +1,53 @@
+# Cloudflare Worker configuration file
+
+name = "context-engine-worker"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+# Environment variables
+[vars]
+ENVIRONMENT = "development"
+
+# For local development - replace with your actual API key
+# DEEPINFRA_API_KEY = "your-actual-deepinfra-api-key-here"
+# GEMINI_API_KEY = "your-actual-gemini-api-key-here"
+
+# Secrets (set via wrangler secret put)
+# MISTRAL_API_KEY = "your-mistral-api-key-here"
+# DEEPINFRA_API_KEY = "your-deepinfra-api-key-here"
+# GEMINI_API_KEY = "your-gemini-api-key-here"
+
+# Build configuration
+[build]
+command = ""
+
+# Routes (uncomment and configure for production)
+# routes = [
+#   { pattern = "api.yourdomain.com/*", zone_name = "yourdomain.com" }
+# ]
+
+# Custom domains (uncomment and configure for production)
+# [[env.production.routes]]
+# pattern = "api.yourdomain.com/*"
+# zone_name = "yourdomain.com"
+
+# D1 Database for content storage (shared team database)
+[[d1_databases]]
+binding = "DB"
+database_name = "brandkit-storage"
+database_id = "a29a587d-6fa6-4617-b3b3-44258d9e939b"
+
+# Durable Objects (uncomment if you need Durable Objects)
+# [[durable_objects.bindings]]
+# name = "CONTENT_DO"
+# class_name = "ContentDurableObject"
+
+# R2 buckets for storing images and media
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "context-engine-media"
+
+# Analytics Engine (uncomment if you need analytics)
+# [[analytics_engine_datasets]]
+# binding = "ANALYTICS"
+# dataset = "context_engine_analytics"

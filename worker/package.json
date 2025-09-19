@@ -1,0 +1,50 @@
+{
+  "name": "context-engine-worker",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker for Context Engine - Content and Brand Kit Management",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "start": "wrangler dev --local",
+    "build": "echo 'No build step required for Cloudflare Workers'",
+    "test": "jest --config jest.config.mjs",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:ci": "jest --ci --coverage --watchAll=false",
+    "lint": "echo 'No linter configured'",
+    "format": "echo 'No formatter configured'"
+  },
+  "keywords": [
+    "cloudflare",
+    "worker",
+    "api",
+    "content-management",
+    "brand-kit",
+    "gemini-ai"
+  ],
+  "author": "Rovaidkhan",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250919.0",
+    "@types/jest": "^30.0.0",
+    "jest": "^30.1.3",
+    "supertest": "^7.1.4",
+    "wrangler": "^4.35.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rovaidkhan07/AI-CMO.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rovaidkhan07/AI-CMO/issues"
+  },
+  "homepage": "https://github.com/rovaidkhan07/AI-CMO#readme",
+  "dependencies": {
+    "zod": "^4.1.9"
+  }
+}

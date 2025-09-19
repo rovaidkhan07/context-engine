@@ -1,0 +1,459 @@
+{
+  "info": {
+    "name": "AI CMO Backend API",
+    "description": "Complete API collection for AI-powered marketing assistant backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://your-worker.your-subdomain.workers.dev",
+      "description": "Base URL for the deployed worker"
+    }
+  ],
+  "item": [
+    {
+      "name": "AI Content Generation",
+      "item": [
+        {
+          "name": "Generate Full Content",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Write a blog post about sustainable marketing practices\",\n  \"contentType\": \"blog\",\n  \"options\": {\n    \"temperature\": 0.7,\n    \"maxOutputTokens\": 1024\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/content/generate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "content", "generate"]
+            }
+          }
+        },
+        {
+          "name": "Generate Outline",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"Digital Marketing Trends 2024\",\n  \"contentType\": \"blog\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/content/outline",
+              "host": ["{{base_url}}"],
+              "path": ["api", "content", "outline"]
+            }
+          }
+        },
+        {
+          "name": "Shorten Content",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"This is a very long piece of content that needs to be shortened to make it more concise and easier to read. It contains multiple paragraphs and detailed information that could be summarized effectively.\",\n  \"targetLength\": \"50%\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/content/shorten",
+              "host": ["{{base_url}}"],
+              "path": ["api", "content", "shorten"]
+            }
+          }
+        },
+        {
+          "name": "Expand Content",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Marketing is important for business success.\",\n  \"targetLength\": \"double\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/content/expand",
+              "host": ["{{base_url}}"],
+              "path": ["api", "content", "expand"]
+            }
+          }
+        },
+        {
+          "name": "Rewrite Content",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Our product is really good and you should buy it.\",\n  \"style\": \"professional\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/content/rewrite",
+              "host": ["{{base_url}}"],
+              "path": ["api", "content", "rewrite"]
+            }
+          }
+        },
+        {
+          "name": "Translate Content",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Hello, welcome to our website!\",\n  \"targetLanguage\": \"es\",\n  \"sourceLanguage\": \"en\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/content/translate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "content", "translate"]
+            }
+          }
+        },
+        {
+          "name": "Adjust Tone",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"We regret to inform you that your request has been denied.\",\n  \"targetTone\": \"friendly\",\n  \"currentTone\": \"formal\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/content/tone",
+              "host": ["{{base_url}}"],
+              "path": ["api", "content", "tone"]
+            }
+          }
+        },
+        {
+          "name": "SEO Optimize",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Our company offers great marketing services.\",\n  \"keywords\": [\"marketing\", \"digital\", \"strategy\"],\n  \"targetKeyword\": \"digital marketing\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/content/seo-optimize",
+              "host": ["{{base_url}}"],
+              "path": ["api", "content", "seo-optimize"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CRUD Operations",
+      "item": [
+        {
+          "name": "Get All Content",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/content?limit=10&offset=0",
+              "host": ["{{base_url}}"],
+              "path": ["api", "content"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Content by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/content/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "content", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Content",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Title\",\n  \"content\": \"Updated content with new information...\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/content/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "content", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Content",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/content/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "content", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Media Generation",
+      "item": [
+        {
+          "name": "Generate Image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"A professional marketing banner for a tech startup, modern design, blue and white colors\",\n  \"options\": {\n    \"width\": 1024,\n    \"height\": 1024,\n    \"model\": \"stability-ai/stable-diffusion-xl-base-1.0\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/media/generate-image",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media", "generate-image"]
+            }
+          }
+        },
+        {
+          "name": "Generate Video",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"A promotional video showing a modern office environment with people working on laptops\",\n  \"options\": {\n    \"width\": 1024,\n    \"height\": 576,\n    \"num_frames\": 25,\n    \"fps\": 6\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/media/generate-video",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media", "generate-video"]
+            }
+          }
+        },
+        {
+          "name": "Generate Banner",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Marketing banner for AI-powered marketing platform\",\n  \"brandColors\": [\"#3B82F6\", \"#1E40AF\"],\n  \"options\": {\n    \"width\": 1200,\n    \"height\": 630\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/media/generate-banner",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media", "generate-banner"]
+            }
+          }
+        },
+        {
+          "name": "Generate Social Media Image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Instagram post about digital marketing trends\",\n  \"platform\": \"instagram\",\n  \"options\": {\n    \"width\": 1080,\n    \"height\": 1080\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/media/generate-social",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media", "generate-social"]
+            }
+          }
+        },
+        {
+          "name": "Generate Logo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyName\": \"TechFlow\",\n  \"industry\": \"software development\",\n  \"style\": \"modern\",\n  \"options\": {\n    \"width\": 1024,\n    \"height\": 1024\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/media/generate-logo",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media", "generate-logo"]
+            }
+          }
+        },
+        {
+          "name": "Generate Thumbnail",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"videoTitle\": \"How to Build an AI Marketing Assistant\",\n  \"style\": \"youtube\",\n  \"options\": {\n    \"width\": 1280,\n    \"height\": 720\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/media/generate-thumbnail",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media", "generate-thumbnail"]
+            }
+          }
+        },
+        {
+          "name": "Get All Media",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/media?limit=10&offset=0",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Media by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/media/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Media",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/media/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Root Endpoint",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
